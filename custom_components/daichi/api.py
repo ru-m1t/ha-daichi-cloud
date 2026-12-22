@@ -78,7 +78,10 @@ class DaichiApiClient:
             _LOGGER.debug("Authenticating with Daichi API")
 
             credentials_url = f"{self.daichi_api}/user/credentials"
-            credentials_payload = {"email": self.username}
+            credentials_payload = {
+                "identifier": self.username,
+                "clientId": DEFAULT_CLIENT_ID,
+            }
 
             async with session.post(
                 credentials_url,
